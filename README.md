@@ -1,4 +1,4 @@
-# Kelompok 5 — Ekstraksi Ringkasan Catatan Harian Magang / Kerja Paruh Waktu
+# Kelompok 3 — Triase Pertanyaan & Kelayakan Dasar FAQ Beasiswa
 
 Purwarupa **Sprint 1 (Core Logic)** untuk mata kuliah **Kecerdasan Buatan Praktis (MK230)**.  
 Fokus Sprint 1 adalah membangun modul otak sistem (`core.py`) yang terpisah dari antarmuka pengguna (UI), menjaga kerahasiaan kredensial API melalui `.env` + `.gitignore`, serta memvalidasi keluaran JSON dari LLM langsung di terminal.
@@ -12,7 +12,7 @@ Fokus Sprint 1 adalah membangun modul otak sistem (`core.py`) yang terpisah dari
 ├── requirements.txt   # Dependensi inti (python-dotenv, requests)
 ├── .env.example       # Template variabel lingkungan (tanpa API key asli)
 ├── .gitignore         # Melindungi .env, venv/, dan cache Python dari Git
-├── catatan_uji.md     # Template pencatatan kasus uji U1-U3, Kanban, & DoD Sprint 1
+├── catatan_uji.md     # Pencatatan kasus uji U1-U3, Kanban, & DoD Sprint 1
 └── README.md          # Panduan instalasi dan pengujian terminal
 ```
 
@@ -69,24 +69,24 @@ Fokus Sprint 1 adalah membangun modul otak sistem (`core.py`) yang terpisah dari
 Untuk kebutuhan integrasi di Sprint 2, `core.py` menyediakan fungsi:
 
 ```python
-from core import ekstrak_catatan_harian
+from core import triase_pertanyaan_beasiswa
 
-hasil = ekstrak_catatan_harian("Hari ini membuat halaman login, namun terhambat error CORS. Besok lanjut integrasi API.")
+hasil = triase_pertanyaan_beasiswa("Apa saja syarat berkas pendaftaran beasiswa semester ini?")
 ```
 
-Keluaran fungsi berupa `dict` Python dengan 4 kunci wajib sesuai skema proposal Kelompok 5:
-- `aktivitas_utama`
-- `hambatan_ditemui`
-- `rencana_berikutnya`
-- `perlu_bantuan_pembimbing` (`"Ya"`, `"Tidak"`, atau `"Tidak Diketahui"`)
+Keluaran fungsi berupa `dict` Python dengan 4 kunci wajib sesuai skema proposal Kelompok 3:
+- `topik_beasiswa`
+- `status_cakupan` (`"Dalam Cakupan"` atau `"Luar Cakupan"`)
+- `ringkasan_pertanyaan`
+- `perlu_eskalasi_manusia` (`"Ya"`, `"Tidak"`, atau `"Tidak Diketahui"`)
 
 ## Skenario Uji Terminal (U1–U3)
 
 Jalankan `python core.py` dan uji minimal tiga skenario berikut, lalu catat hasilnya di [catatan_uji.md](catatan_uji.md) dan Lembar Kerja Sprint 1:
 
 1. **U1 (Normal):**  
-   `"Hari ini saya mengerjakan perancangan tabel database pengguna dan menguji endpoint login. Saya mengalami kendala koneksi database staging yang sering putus sehingga butuh arahan pembimbing teknis. Besok saya berencana melanjutkan endpoint registrasi."`
-2. **U2 (Parsial):**  
-   `"Hari ini saya merapikan dokumentasi API di Postman dan mengikuti rapat sinkronisasi mingguan tim."`
-3. **U3 (Ekstrem/Ambigu):**  
-   `"Hadir."`
+   `"Apa saja syarat berkas pendaftaran beasiswa semester ini dan kapan jadwal penutupan unggah dokumen?"`
+2. **U2 (Parsial / Kasus Spesifik):**  
+   `"Berkas saya kemarin ada yang salah unggah, apakah pengajuan beasiswa saya tetap bisa lulus?"`
+3. **U3 (Ekstrem / Ambigu):**  
+   `"Tolong bantu."`
