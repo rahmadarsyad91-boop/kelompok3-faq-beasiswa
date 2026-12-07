@@ -27,8 +27,8 @@ Fokus Sprint 1 adalah membangun modul otak sistem (`core.py`) yang terpisah dari
 
 1. **Clone repositori tim**
    ```bash
-   git clone https://github.com/rahmadarsyad91-boop/kelompok5-catatan-harian-magang.git
-   cd kelompok5-catatan-harian-magang
+   git clone https://github.com/rahmadarsyad91-boop/kelompok3-faq-beasiswa.git
+   cd kelompok3-faq-beasiswa
    ```
 
 2. **Buat dan aktifkan virtual environment (`venv`)**

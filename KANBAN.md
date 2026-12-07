@@ -1,7 +1,7 @@
 # Papan Kanban Sprint 1 — Kelompok 3
 
 **Proyek:** Triase Pertanyaan & Kelayakan Dasar FAQ Beasiswa  
-**Repositori:** https://github.com/rahmadarsyad91-boop/kelompok5-catatan-harian-magang  
+**Repositori:** https://github.com/rahmadarsyad91-boop/kelompok3-faq-beasiswa  
 **Aturan Kanban:** Alur kerja melewati `Backlog -> To Do -> In Progress -> Review -> Done`. Kartu hanya dipindahkan ke **Done** setelah bukti verifikasi Definition of Done (DoD) terpenuhi.
 
 ---
