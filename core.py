@@ -16,9 +16,16 @@ from typing import Any
 import requests
 from dotenv import load_dotenv
 
-DEFAULT_MODEL = "gemini-3.5-flash"
-REQUEST_TIMEOUT_SECONDS = 30
-MAX_TRANSIENT_RETRIES = 2
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+FALLBACK_MODELS: tuple[str, ...] = (
+    "gemini-3.5-flash-lite",
+    "gemini-flash-lite-latest",
+    "gemini-3.1-flash-lite",
+    "gemini-flash-latest",
+    "gemini-3.5-flash",
+)
+REQUEST_TIMEOUT_SECONDS = 20
+TRANSIENT_STATUS_CODES = {404, 429, 503}
 PLACEHOLDER_KEY = "masukkan_api_key_gemini_anda_di_sini"
 
 REQUIRED_KEYS: tuple[str, ...] = (
@@ -70,13 +77,25 @@ def _get_api_config() -> tuple[str, str]:
     return api_key, model
 
 
-def _call_gemini_api(
+def _build_model_candidates(primary_model: str) -> list[str]:
+    """Menyusun urutan model utama dan model cadangan tanpa duplikasi."""
+    candidates = [primary_model, *FALLBACK_MODELS]
+    seen: set[str] = set()
+    ordered: list[str] = []
+    for model_name in candidates:
+        if model_name and model_name not in seen:
+            seen.add(model_name)
+            ordered.append(model_name)
+    return ordered
+
+
+def _post_generate_content(
     catatan: str,
     api_key: str,
     model: str,
-    timeout: int = REQUEST_TIMEOUT_SECONDS,
-) -> str:
-    """Mengirim catatan harian ke Gemini REST API dan mengembalikan teks mentah model."""
+    timeout: int,
+) -> requests.Response:
+    """Mengirim satu permintaan HTTP POST ke endpoint generateContent Gemini."""
     url = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
         f"{model}:generateContent"
@@ -100,36 +119,57 @@ def _call_gemini_api(
             "responseMimeType": "application/json",
         },
     }
+    return requests.post(url, headers=headers, json=payload, timeout=timeout)
 
-    for attempt in range(MAX_TRANSIENT_RETRIES + 1):
+
+def _call_gemini_api(
+    catatan: str,
+    api_key: str,
+    model: str,
+    timeout: int = REQUEST_TIMEOUT_SECONDS,
+) -> str:
+    """Mengirim catatan harian ke Gemini REST API dengan timeout dan fallback model."""
+    last_error: Exception | None = None
+    candidates = _build_model_candidates(model)
+
+    for index, candidate_model in enumerate(candidates):
+        has_next = index < len(candidates) - 1
         try:
-            response = requests.post(url, headers=headers, json=payload, timeout=timeout)
+            response = _post_generate_content(
+                catatan=catatan,
+                api_key=api_key,
+                model=candidate_model,
+                timeout=timeout,
+            )
         except requests.Timeout as exc:
-            raise TimeoutError(
+            last_error = TimeoutError(
                 f"Permintaan ke API LLM melebihi batas waktu ({timeout} detik)."
-            ) from exc
+            )
+            if has_next:
+                continue
+            raise last_error from exc
         except requests.RequestException as exc:
             raise RuntimeError(
                 f"Gagal menghubungi API LLM ({type(exc).__name__})."
             ) from exc
 
-        if response.status_code == 503 and attempt < MAX_TRANSIENT_RETRIES:
-            time.sleep(attempt + 1)
-            continue
-        break
+        if response.ok:
+            try:
+                body = response.json()
+            except ValueError as exc:
+                raise ValueError("Respons API LLM bukan JSON yang valid.") from exc
+            return _extract_candidate_text(body)
 
-    if not response.ok:
         detail = _extract_api_error_message(response)
-        raise RuntimeError(
+        last_error = RuntimeError(
             f"API LLM mengembalikan status HTTP {response.status_code}: {detail}"
         )
+        if response.status_code in TRANSIENT_STATUS_CODES and has_next:
+            time.sleep(0.5)
+            continue
+        raise last_error
 
-    try:
-        body = response.json()
-    except ValueError as exc:
-        raise ValueError("Respons API LLM bukan JSON yang valid.") from exc
-
-    return _extract_candidate_text(body)
+    raise last_error or RuntimeError("Gagal memanggil API LLM.")
 
 
 def _extract_api_error_message(response: requests.Response) -> str:

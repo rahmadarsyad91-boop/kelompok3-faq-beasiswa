@@ -2,7 +2,7 @@
 
 **Proyek:** Ekstraksi Ringkasan Catatan Harian Magang / Kerja Paruh Waktu  
 **Fungsi Kontrak:** `ekstrak_catatan_harian(catatan: str) -> dict`  
-**Model Uji:** `gemini-3.5-flash` (via Gemini REST API dengan `timeout=30`)
+**Model Uji:** `gemini-3.5-flash` / `gemini-3.5-flash-lite` (via Gemini REST API dengan `timeout=20` & fallback model otomatis)
 
 ---
 
