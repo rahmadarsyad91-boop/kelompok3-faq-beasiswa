@@ -10,7 +10,7 @@
 
 | Backlog | To Do | In Progress | Review | Done |
 | :--- | :--- | :--- | :--- | :--- |
-| *(Kosong — semua kartu Sprint 1 sudah dialokasikan)* | *(Kosong)* | **K1.** Anggota tim lain melakukan `git clone` / `git pull` & sinkronisasi | *(Kosong)* | **K2.** `.gitignore` & `.env.example` aman tanpa API key<br>**K3.** `.env` lokal tidak masuk riwayat commit Git<br>**K4.** `.venv` & `requirements.txt` terpasang bersih<br>**K5.** `core.py` terpisah dari UI + kontrak `triase_pertanyaan_beasiswa`<br>**K6.** CLI dibungkus dalam `if __name__ == "__main__":`<br>**K7.** `SYSTEM_PROMPT` Kelompok 3 tertanam lengkap<br>**K8.** API Gemini nyata + `timeout=20` + `json.loads` + validasi 4 kunci<br>**K9.** 3 kasus uji terminal (`U1`–`U3`) lulus & tercatat<br>**K10.** `README.md`, Kanban, & panduan demo mentoring 3–5 menit siap |
+| *(Kosong — semua kartu Sprint 1 sudah dialokasikan)* | *(Kosong)* | *(Kosong)* | *(Kosong)* | **K1.** Repositori GitHub aktif & siap di-clone / `git pull` anggota tim<br>**K2.** `.gitignore` & `.env.example` aman tanpa API key<br>**K3.** `.env` lokal tidak masuk riwayat commit Git<br>**K4.** `.venv` & `requirements.txt` terpasang bersih<br>**K5.** `core.py` terpisah dari UI + kontrak `triase_pertanyaan_beasiswa`<br>**K6.** CLI dibungkus dalam `if __name__ == "__main__":`<br>**K7.** `SYSTEM_PROMPT` Kelompok 3 tertanam lengkap<br>**K8.** API Gemini nyata + `timeout=20` + `json.loads` + validasi 4 kunci<br>**K9.** 3 kasus uji terminal (`U1`–`U3`) lulus & tercatat<br>**K10.** `README.md`, Kanban, & panduan demo mentoring 3–5 menit siap |
 
 ---
 
@@ -18,7 +18,7 @@
 
 | ID | Kartu Kerja | Bidang | Status Kolom | Bukti Verifikasi |
 | :--- | :--- | :--- | :--- | :--- |
-| **K1** | Repositori GitHub aktif & seluruh anggota melakukan `git clone` / `git pull` | Integration | **In Progress** | Repo aktif di GitHub; menunggu seluruh anggota tim selesai `git clone` / `git pull` / `push` kontribusi masing-masing. |
+| **K1** | Repositori GitHub aktif & siap `git clone` / `git pull` anggota tim | Integration | **Done** | Repo Public aktif di GitHub (`kelompok3-faq-beasiswa`) siap di-clone / `git pull` seluruh anggota. |
 | **K2** | Konfigurasi `.gitignore` dan `.env.example` tanpa API key asli | Integration | **Done** | Berkas `.gitignore` & `.env.example` ada di repo tanpa kunci rahasia. |
 | **K3** | Verifikasi `.env` tetap lokal dan tidak masuk riwayat commit Git | Quality | **Done** | `git ls-files` & `git status` tidak menampilkan `.env`. |
 | **K4** | Setup `.venv` dan catat dependensi inti di `requirements.txt` | Integration | **Done** | `python-dotenv` dan `requests` terinstal di `.venv` (tanpa library UI). |

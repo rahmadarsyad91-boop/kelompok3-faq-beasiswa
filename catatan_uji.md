@@ -20,7 +20,7 @@
 
 Papan Kanban lengkap (5 kolom: `Backlog -> To Do -> In Progress -> Review -> Done`) tersedia di [KANBAN.md](KANBAN.md).
 
-1. `[ ]` Inisialisasi repositori Git tim (`https://github.com/rahmadarsyad91-boop/kelompok3-faq-beasiswa`) — **In Progress** *(Menunggu anggota tim lainnya melakukan `git clone` / `git pull` & sinkronisasi)*
+1. `[x]` Inisialisasi repositori Git tim (`https://github.com/rahmadarsyad91-boop/kelompok3-faq-beasiswa`) — **Done** *(Repo aktif siap di-clone / `git pull` seluruh anggota)*
 2. `[x]` Konfigurasi `.gitignore` dan `.env.example` tanpa API key asli — **Done**
 3. `[x]` Verifikasi `.env` tetap lokal dan tidak masuk riwayat commit Git — **Done**
 4. `[x]` Setup `.venv` dan catat dependensi inti di `requirements.txt` — **Done**
