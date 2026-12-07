@@ -3,6 +3,11 @@
 Purwarupa **Sprint 1 (Core Logic)** untuk mata kuliah **Kecerdasan Buatan Praktis (MK230)**.  
 Fokus Sprint 1 adalah membangun modul otak sistem (`core.py`) yang terpisah dari antarmuka pengguna (UI), menjaga kerahasiaan kredensial API melalui `.env` + `.gitignore`, serta memvalidasi keluaran JSON dari LLM langsung di terminal.
 
+## Masalah & Solusi
+
+- **Masalah:** Pendaftar beasiswa sering mengajukan pertanyaan berulang mengenai syarat berkas, jadwal, cakupan bantuan, maupun topik di luar skema beasiswa, sehingga pengelola informasi perlu menyaring dan meneruskan pertanyaan satu per satu secara manual.
+- **Solusi:** Menggunakan LLM (Google Gemini API) dengan `SYSTEM_PROMPT` ber-*guardrails* untuk melakukan triase otomatis menjadi 4 atribut JSON terstruktur (`topik_beasiswa`, `status_cakupan`, `ringkasan_pertanyaan`, dan `perlu_eskalasi_manusia`), sambil meneruskan kasus spesifik/sensitif ke panitia manusia.
+
 ## Struktur Proyek
 
 ```text
@@ -91,3 +96,19 @@ Jalankan `python core.py` dan uji minimal tiga skenario berikut, lalu catat hasi
    `"Berkas saya kemarin ada yang salah unggah, apakah pengajuan beasiswa saya tetap bisa lulus?"`
 3. **U3 (Ekstrem / Ambigu):**  
    `"Tolong bantu."`
+
+## Batasan Sistem
+
+- **Human-in-the-loop:** Sistem hanya membantu triase dan ringkasan awal; penentuan kelayakan akhir maupun status kelulusan tetap berada pada panitia manusia.
+- **Ketergantungan API pihak ketiga:** Memerlukan koneksi internet dan kuota layanan Google Gemini API aktif.
+- **Privasi data:** Jangan mengirimkan data pribadi sensitif atau kredensial rahasia ke dalam teks pertanyaan maupun repositori Git.
+
+## Tim (Kelompok 3 — Sesi 9 / ST502)
+
+| No | NIM | Nama Lengkap Mahasiswa | Peran |
+| :--- | :--- | :--- | :--- |
+| 1 | 2024230058 | MUH RIZKI | Ketua Tim / Lead |
+| 2 | 2024230040 | AKBAR ERWIN | Anggota |
+| 3 | 2024230029 | FARHAN SYAM | Anggota |
+| 4 | 2024230036 | RAHMAD NUR ARSYAD | Anggota |
+| 5 | 2023230049 | RIFKI ARYAWAN | Anggota |
