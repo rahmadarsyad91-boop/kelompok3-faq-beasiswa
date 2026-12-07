@@ -18,13 +18,15 @@
 
 ## 2. Daftar 10 Kartu Kerja Kanban Sprint 1
 
-1. `[x]` Inisialisasi repositori Git tim (`https://github.com/rahmadarsyad91-boop/kelompok5-catatan-harian-magang`) *(Anggota tim lain tinggal melakukan `git clone` / `git pull`)*
-2. `[x]` Konfigurasi `.gitignore` dan `.env.example` tanpa API key asli *(Done — terverifikasi)*
-3. `[x]` Verifikasi `.env` tetap lokal dan tidak masuk riwayat commit Git *(Done — `git status` tidak melacak `.env`)*
-4. `[x]` Setup `.venv` dan catat dependensi inti di `requirements.txt` *(Done — `python-dotenv`, `requests` terinstal di `.venv`)*
-5. `[x]` Rancang arsitektur `core.py` terpisah dari UI dengan kontrak `triase_pertanyaan_beasiswa(pertanyaan: str) -> dict` *(Done — tanpa impor Streamlit)*
-6. `[x]` Bungkus pengujian CLI di blok `if __name__ == "__main__":` *(Done — `_run_cli()` terisolasi)*
-7. `[x]` Tanamkan `SYSTEM_PROMPT` Kelompok 3 (persona, tugas, guardrails JSON murni, penandaan `Luar Cakupan`, anti-karangan kelulusan / `"Tidak Diketahui"`, eskalasi panitia) *(Done)*
-8. `[x]` Hubungkan pemanggilan API LLM nyata dengan parameter `timeout` + `json.loads` + validasi 4 kunci wajib *(Done — teruji via `verify_core.py` & API live)*
-9. `[x]` Jalankan 3 kasus uji terminal (`U1`–`U3`), catat hasil JSON aktual *(Catatan: tinggal ambil tangkapan layar terminal di komputer Anda untuk lampiran pengumpulan)*
-10. `[ ]` Lengkapi `README.md`, perbarui Kanban, dan siapkan demo mentoring 3–5 menit *(README.md selesai; siap demo terminal setelah anggota pull & isi lembar DoD)*
+Papan Kanban lengkap (5 kolom: `Backlog -> To Do -> In Progress -> Review -> Done`) tersedia di [KANBAN.md](KANBAN.md).
+
+1. `[ ]` Inisialisasi repositori Git tim (`https://github.com/rahmadarsyad91-boop/kelompok5-catatan-harian-magang`) — **In Progress** *(Menunggu anggota tim lainnya melakukan `git clone` / `git pull` & sinkronisasi)*
+2. `[x]` Konfigurasi `.gitignore` dan `.env.example` tanpa API key asli — **Done**
+3. `[x]` Verifikasi `.env` tetap lokal dan tidak masuk riwayat commit Git — **Done**
+4. `[x]` Setup `.venv` dan catat dependensi inti di `requirements.txt` — **Done**
+5. `[x]` Rancang arsitektur `core.py` terpisah dari UI dengan kontrak `triase_pertanyaan_beasiswa(pertanyaan: str) -> dict` — **Done**
+6. `[x]` Bungkus pengujian CLI di blok `if __name__ == "__main__":` — **Done**
+7. `[x]` Tanamkan `SYSTEM_PROMPT` Kelompok 3 (persona, tugas, guardrails JSON murni, penandaan `Luar Cakupan`, anti-karangan kelulusan / `"Tidak Diketahui"`, eskalasi panitia) — **Done**
+8. `[x]` Hubungkan pemanggilan API LLM nyata dengan parameter `timeout` + `json.loads` + validasi 4 kunci wajib — **Done**
+9. `[x]` Jalankan 3 kasus uji terminal (`U1`–`U3`), catat hasil JSON aktual — **Done** *(Tinggal lampirkan tangkapan layar terminal di LMS)*
+10. `[x]` Lengkapi `README.md`, perbarui Kanban ([KANBAN.md](KANBAN.md)), dan siapkan demo mentoring 3–5 menit — **Done**

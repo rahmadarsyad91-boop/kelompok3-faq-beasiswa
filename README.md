@@ -12,7 +12,8 @@ Fokus Sprint 1 adalah membangun modul otak sistem (`core.py`) yang terpisah dari
 ├── requirements.txt   # Dependensi inti (python-dotenv, requests)
 ├── .env.example       # Template variabel lingkungan (tanpa API key asli)
 ├── .gitignore         # Melindungi .env, venv/, dan cache Python dari Git
-├── catatan_uji.md     # Pencatatan kasus uji U1-U3, Kanban, & DoD Sprint 1
+├── catatan_uji.md     # Pencatatan kasus uji U1-U3 & ringkasan DoD Sprint 1
+├── KANBAN.md          # Papan Kanban 5 kolom & panduan demo mentoring Sprint 1
 └── README.md          # Panduan instalasi dan pengujian terminal
 ```
 
