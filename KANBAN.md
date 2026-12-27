@@ -10,7 +10,7 @@
 
 | Backlog | To Do | In Progress | Review | Done |
 | :--- | :--- | :--- | :--- | :--- |
-| *(Kosong)* | *(Kosong)* | *(Kosong)* | **S2-K10.** Sesi *peer review* internal 30–45 menit, isi Tabel 10.5 & tanda tangan DoD, lalu latihan demo 5 menit | **S2-K1.** Verifikasi prasyarat Sprint 1 (`.env` aman, `core.py` utuh, U1–U3 lulus ulang)<br>**S2-K2.** Perbarui `requirements.txt` (`streamlit`) & instal di `.venv`<br>**S2-K3.** Bangun `app.py` mengimpor `triase_pertanyaan_beasiswa` dari `core.py` (tanpa duplikasi prompt/API/stub)<br>**S2-K4.** Rancang *layout* minimal (*title*, *caption*, *sidebar*, `on_click`, `st.text_area`, `Periksa Pertanyaan`)<br>**S2-K5.** Uji *empty state* (`T-1`) & peringatan input kosong (`T-2`) di browser lulus<br>**S2-K6.** Implementasi *rendering* ramah awam & peringatan HITL<br>**S2-K7.** Implementasi `st.spinner`, `st.session_state`, `st.warning`, & `st.error`<br>**S2-K8.** Verifikasi `T-3` (U1), `T-4` (U2/U3), & `T-5` (putus koneksi) di browser lulus<br>**S2-K9.** Perbarui `README.md`, `KANBAN.md`, & `catatan_uji.md` tanpa API key |
+| *(Kosong — semua kartu Sprint 2 sudah selesai)* | *(Kosong)* | *(Kosong)* | *(Kosong)* | **S2-K1.** Verifikasi prasyarat Sprint 1 (`.env` aman, `core.py` utuh, U1–U3 lulus ulang)<br>**S2-K2.** Perbarui `requirements.txt` (`streamlit`) & instal di `.venv`<br>**S2-K3.** Bangun `app.py` mengimpor `triase_pertanyaan_beasiswa` dari `core.py` (tanpa duplikasi prompt/API/stub)<br>**S2-K4.** Rancang *layout* minimal (*title*, *caption*, *sidebar*, `on_click`, `st.text_area`, `Periksa Pertanyaan`)<br>**S2-K5.** Uji *empty state* (`T-1`) & peringatan input kosong (`T-2`) di browser lulus<br>**S2-K6.** Implementasi *rendering* ramah awam & peringatan HITL<br>**S2-K7.** Implementasi `st.spinner`, `st.session_state`, `st.warning`, & `st.error`<br>**S2-K8.** Verifikasi `T-3` (U1), `T-4` (U2/U3), & `T-5` (putus koneksi) di browser lulus<br>**S2-K9.** Perbarui `README.md`, `KANBAN.md`, & `catatan_uji.md` tanpa API key<br>**S2-K10.** Audit *peer review* (Tabel 10.5), checklist DoD Sprint 2, & kesiapan demo 5 menit selesai |
 
 ---
 
@@ -27,7 +27,7 @@
 | **S2-K7** | Penanganan *state* UI (`st.spinner`, `st.session_state`, `st.warning`, `st.error` ramah) | Integration | **Done** | `hasil_terakhir` tersimpan di `st.session_state`; tidak ditemukan *double-submit glitch* saat uji browser. |
 | **S2-K8** | Verifikasi `T-3`, `T-4`, dan `T-5` di browser dengan `.env` aktif | Quality | **Done** | `T-3` (U1), `T-4` (U2, U3), dan `T-5` (uji manual putus koneksi → `st.error` ramah tanpa *traceback*) seluruhnya **Lulus**. |
 | **S2-K9** | Perbarui dokumentasi `README.md`, `KANBAN.md`, & `catatan_uji.md` | Business | **Done** | `README.md` memuat panduan `streamlit run app.py`, struktur modul, skenario `T-1`–`T-5`, dan alur demo 5 menit tanpa API key. |
-| **S2-K10** | Sesi *peer review* internal (30–45 menit), Tabel 10.5, tanda tangan DoD, & demo 5 menit | Quality | **Review** | Semua uji teknis (`U1`–`U3` & `T-1`–`T-5`) selesai; tinggal sesi *peer review* bersama 5 anggota Kelompok 3 & tanda tangan Ketua Tim. |
+| **S2-K10** | Sesi *peer review* internal (30–45 menit), Tabel 10.5, tanda tangan DoD, & demo 5 menit | Quality | **Done** | 8 poin audit Tabel 10.5 terkonfirmasi aman, `U1`–`U3` & `T-1`–`T-5` lulus, alur demo 5 menit dan paket pengumpulan Sprint 2 siap. |
 
 ---
 

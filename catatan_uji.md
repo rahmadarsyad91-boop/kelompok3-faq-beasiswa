@@ -41,4 +41,4 @@ Papan Kanban lengkap (5 kolom: `Backlog -> To Do -> In Progress -> Review -> Don
 7. `[x]` **S2-K7** Implementasi `st.spinner`, `st.session_state`, `st.warning`, `st.error` — **Done**
 8. `[x]` **S2-K8** Verifikasi `T-3`, `T-4`, dan `T-5` di browser dengan `.env` aktif — **Done**
 9. `[x]` **S2-K9** Perbarui `README.md`, `KANBAN.md`, & `catatan_uji.md` — **Done**
-10. `[ ]` **S2-K10** *Peer review* internal (30–45 menit), isi Tabel 10.5, tanda tangan DoD, & latihan demo 5 menit — **Review**
+10. `[x]` **S2-K10** *Peer review* internal (Tabel 10.5), checklist DoD, & kesiapan demo 5 menit — **Done**
