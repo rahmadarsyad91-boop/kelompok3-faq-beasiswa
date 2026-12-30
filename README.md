@@ -1,7 +1,7 @@
 # Kelompok 3 — Triase Pertanyaan & Kelayakan Dasar FAQ Beasiswa
 
-Purwarupa **Sprint 1 (Core Logic)** & **Sprint 2 (Integrasi Antarmuka Web Streamlit)** untuk mata kuliah **Kecerdasan Buatan Praktis (MK230)**.  
-Fokus Sprint 2 adalah membungkus modul otak sistem (`core.py`) yang telah lulus uji terminal pada Sprint 1 ke dalam antarmuka web interaktif berbasis Streamlit (`app.py`) dengan pemisahan modul yang ketat (*separation of concerns*), rendering ramah pengguna awam, serta penanganan keadaan dasar UI & *human-in-the-loop* (HITL).
+Purwarupa **Sprint 1 (Core Logic)**, **Sprint 2 (Integrasi Antarmuka Web Streamlit)**, & **Sprint 3 (Ketahanan Sistem, Error Handling & Stress Test)** untuk mata kuliah **Kecerdasan Buatan Praktis (MK230)**.  
+Fokus Sprint 3 adalah memperkuat penanganan kesalahan berlapis (`AnalisisError`, batas masukan 2.000 karakter, `timeout=60` detik, pemetaan status HTTP `401`/`429`/jaringan/JSON), mencegah *double submit* di `app.py`, serta mengaudit & memperkuat `SYSTEM_PROMPT` (`v1.0` → `v1.1`) melalui *stress test* `S1–S8`.
 
 ## Masalah & Solusi
 
@@ -91,12 +91,15 @@ python core.py
 `core.py` menyediakan fungsi pintu masuk yang diimpor langsung oleh `app.py`:
 
 ```python
-from core import triase_pertanyaan_beasiswa
+from core import AnalisisError, triase_pertanyaan_beasiswa
 
-hasil = triase_pertanyaan_beasiswa(
-    "Apa saja syarat berkas pendaftaran beasiswa semester ini?",
-    timeout=20,
-)
+try:
+    hasil = triase_pertanyaan_beasiswa(
+        "Apa saja syarat berkas pendaftaran beasiswa semester ini?",
+        timeout=60,
+    )
+except AnalisisError as err:
+    print(f"Gagal memproses: {err}")
 ```
 
 *(Catatan: Dokumen tabel panduan Sprint 2 mencontohkan nama `triase_beasiswa(tanya) -> dict`; repositori Kelompok 3 mempertahankan nama fungsi kontrak Sprint 1 `triase_pertanyaan_beasiswa(pertanyaan: str, timeout: int = 20) -> dict[str, str]` agar kompatibilitas dan DoD Sprint 1 tetap terjaga.)*

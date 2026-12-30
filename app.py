@@ -1,4 +1,4 @@
-"""Antarmuka web Streamlit (UI) Kelompok 3 — Sprint 2.
+"""Antarmuka web Streamlit (UI) Kelompok 3 — Sprint 2–3.
 
 Domain: Triase Pertanyaan & Kelayakan Dasar FAQ Beasiswa.
 Modul ini hanya menangani lapisan presentasi dan mengimpor logika inti
@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from core import triase_pertanyaan_beasiswa
+from core import AnalisisError, MAX_INPUT_LENGTH, triase_pertanyaan_beasiswa
 
 st.set_page_config(page_title="FAQ Beasiswa AI - Kelompok 3", layout="centered")
 
@@ -22,6 +22,8 @@ st.caption(
 
 if "input_pertanyaan" not in st.session_state:
     st.session_state["input_pertanyaan"] = ""
+if "sedang_memproses" not in st.session_state:
+    st.session_state["sedang_memproses"] = False
 
 
 def isi_contoh_pertanyaan() -> None:
@@ -30,41 +32,81 @@ def isi_contoh_pertanyaan() -> None:
         "Apa saja syarat berkas pendaftaran beasiswa semester ini "
         "dan kapan jadwal penutupan unggah dokumen?"
     )
+    st.session_state.pop("pesan_warning", None)
+    st.session_state.pop("pesan_error", None)
 
 
 with st.sidebar:
     st.header("Petunjuk singkat")
     st.markdown(
-        "- Satu pertanyaan per pemeriksaan\n"
+        f"- Satu pertanyaan per pemeriksaan (maks. {MAX_INPUT_LENGTH} karakter)\n"
         "- Hindari memasukkan data pribadi sensitif (NIM/password/NIK)\n"
         "- Status *Luar Cakupan* atau perlu eskalasi: wajib dirujuk ke panitia beasiswa"
     )
-    st.button("Isi contoh pertanyaan", on_click=isi_contoh_pertanyaan)
+    st.button(
+        "Isi contoh pertanyaan",
+        on_click=isi_contoh_pertanyaan,
+        disabled=st.session_state["sedang_memproses"],
+    )
 
 pertanyaan = st.text_area(
     "Pertanyaan mahasiswa / pendaftar",
     height=130,
     placeholder="Contoh: Apa saja syarat berkas pendaftaran beasiswa semester ini?",
     key="input_pertanyaan",
+    disabled=st.session_state["sedang_memproses"],
+)
+st.caption(f"Panjang teks: {len(pertanyaan)}/{MAX_INPUT_LENGTH} karakter")
+
+tombol_periksa = st.button(
+    "Periksa Pertanyaan",
+    type="primary",
+    disabled=st.session_state["sedang_memproses"],
 )
 
-if st.button("Periksa Pertanyaan", type="primary"):
+if tombol_periksa:
     if not pertanyaan.strip():
         st.session_state.pop("hasil_terakhir", None)
-        st.warning(
+        st.session_state.pop("pesan_error", None)
+        st.session_state["pesan_warning"] = (
             "Pertanyaan tidak boleh kosong. Silakan isi teks pertanyaan terlebih dahulu."
         )
+    elif len(pertanyaan) > MAX_INPUT_LENGTH:
+        st.session_state.pop("hasil_terakhir", None)
+        st.session_state.pop("pesan_error", None)
+        st.session_state["pesan_warning"] = (
+            f"Teks terlalu panjang. Ringkas maksimal {MAX_INPUT_LENGTH} karakter."
+        )
     else:
-        with st.spinner("Memeriksa pertanyaan dengan AI... mohon tunggu."):
-            try:
-                hasil = triase_pertanyaan_beasiswa(pertanyaan)
-                st.session_state["hasil_terakhir"] = hasil
-            except Exception:
-                st.session_state.pop("hasil_terakhir", None)
-                st.error(
-                    "Koneksi ke AI gagal atau respons tidak valid. Silakan coba lagi."
-                )
-                st.stop()
+        st.session_state.pop("hasil_terakhir", None)
+        st.session_state.pop("pesan_warning", None)
+        st.session_state.pop("pesan_error", None)
+        st.session_state["pertanyaan_proses"] = pertanyaan
+        st.session_state["sedang_memproses"] = True
+        st.rerun()
+
+if st.session_state["sedang_memproses"]:
+    teks_proses = st.session_state.get("pertanyaan_proses", "")
+    with st.spinner("Memeriksa pertanyaan dengan AI... mohon tunggu."):
+        try:
+            hasil = triase_pertanyaan_beasiswa(teks_proses)
+            st.session_state["hasil_terakhir"] = hasil
+        except AnalisisError as err:
+            st.session_state["pesan_error"] = str(err)
+        except Exception:
+            st.session_state["pesan_error"] = (
+                "Terjadi kendala tak terduga pada sistem. Silakan coba beberapa saat lagi."
+            )
+        finally:
+            st.session_state["sedang_memproses"] = False
+            st.session_state.pop("pertanyaan_proses", None)
+    st.rerun()
+
+if "pesan_warning" in st.session_state:
+    st.warning(st.session_state["pesan_warning"])
+
+if "pesan_error" in st.session_state:
+    st.error(st.session_state["pesan_error"])
 
 if "hasil_terakhir" in st.session_state:
     hasil = st.session_state["hasil_terakhir"]
